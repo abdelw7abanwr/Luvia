@@ -18,13 +18,16 @@ Developed by **[Olovix](https://olovix.com)**
   <img src="https://img.shields.io/badge/Tauri-v2-24C8DB?style=for-the-badge&logo=tauri&logoColor=white" alt="Tauri v2" />
   <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=111" alt="React 19" />
   <img src="https://img.shields.io/badge/Tailwind-v4-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind v4" />
-  <img src="https://img.shields.io/badge/Windows-3.37%20MB%20Setup-7c3aed?style=for-the-badge&logo=windows&logoColor=white" alt="Windows Installer" />
+  <a href="https://github.com/abdelw7abanwr/Luvia/releases/latest">
+    <img src="https://img.shields.io/badge/Download%20for%20Windows-v0.1.0%20(3.37%20MB)-7c3aed?style=for-the-badge&logo=windows&logoColor=white" alt="Download Luvia for Windows" />
+  </a>
   <a href="https://olovix.com">
     <img src="https://img.shields.io/badge/By-Olovix.com-6d28d9?style=for-the-badge" alt="Olovix" />
   </a>
 </p>
 
 <p>
+  <a href="https://github.com/abdelw7abanwr/Luvia/releases/latest"><strong>⬇️ Download Windows Installer (v0.1.0)</strong></a> •
   <a href="#-key-features">Features</a> •
   <a href="#-quick-start">Quick Start</a> •
   <a href="#-browser-integration-chrome--edge">Browser Extension</a> •
@@ -108,8 +111,8 @@ flowchart LR
 
 ### Option 1 — Install on Windows (Recommended)
 
-1. Download or run the Windows installer:
-   - `release-windows/Luvia-Setup-0.1.0-x64.exe` *(only **3.37 MB**, no Admin/UAC prompt required — installs per-user with Desktop & Start Menu shortcuts and clean Uninstaller)*.
+1. Download the official Windows installer from **[GitHub Releases (Latest)](https://github.com/abdelw7abanwr/Luvia/releases/latest)**:
+   - **[`Luvia-Setup-0.1.0-x64.exe`](https://github.com/abdelw7abanwr/Luvia/releases/latest/download/Luvia-Setup-0.1.0-x64.exe)** *(only **3.37 MB**, no Admin/UAC prompt required — installs per-user with Desktop & Start Menu shortcuts and clean Uninstaller)*.
 2. Launch **Luvia** and press **`Ctrl + N`** (or click **Add Download**) to start downloading at full speed.
 
 ### Option 2 — Portable Executable

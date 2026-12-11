@@ -1,0 +1,92 @@
+name: Publish GitHub Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v0.1.0)"
+        required: true
+        default: "v0.1.0"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate SHA-256 checksums
+        run: |
+          cd release-windows
+          sha256sum Luvia-Setup-*.exe > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            TAG="${{ github.event.inputs.tag }}"
+          fi
+
+          CHECKSUM="$(cat release-windows/SHA256SUMS.txt)"
+
+          cat <<EOF > release_notes.md
+          ## Luvia ${TAG} — Open Source Download Manager by [Olovix](https://olovix.com)
+
+          Ultra-lightweight, high-performance multi-threaded Internet Download Manager for Windows built with **Rust**, **Tauri v2**, and **React 19** featuring an **Apple Liquid Glass** UI (Dark & Light Mode) with full **English (LTR) & Arabic (RTL)** support.
+
+          ### ⬇️ Download & Install (Windows x64)
+          1. Download **\`Luvia-Setup-0.1.0-x64.exe\`** below (**3.37 MB**).
+          2. Run the installer (no Administrator/UAC prompt required — installs per-user with Desktop & Start Menu shortcuts + clean Uninstaller).
+          3. Click **"Connect Browser"** inside Luvia to pair the bundled Chrome/Edge extension automatically with zero manual token copying.
+
+          ---
+
+          ### ✨ Highlights
+          - ⚡ **1–16× Multi-Threaded HTTP Range Engine** with automatic single-stream fallback & exponential backoff retry
+          - 💾 **Crash-Safe SQLite WAL Persistence** + auto-categorization into subfolders (Videos, Programs, Compressed, Documents, Music)
+          - 💎 **Apple Liquid Glass UI** (Dark & Light Mode, Violet palette, \`Baloo Bhaijaan 2\` font, 12-blade Apple spinner, shimmering Liquid Progress Bar, live per-chunk segment map)
+          - 🌍 **Bilingual EN / AR** with instant LTR/RTL layout mirroring
+          - 🧩 **One-Click Chrome & Edge Extension Bridge** (\`127.0.0.1\`, zero manual token copy-paste)
+          - 🔒 **100% Local & Private** — zero telemetry, zero ads, MIT Open Source
+
+          ---
+
+          ### 🔐 SHA-256 Checksum
+          \`\`\`text
+          ${CHECKSUM}
+          \`\`\`
+
+          ---
+
+          <div dir="rtl" align="right">
+
+          ### 🇪🇬 التثبيت السريع (ويندوز 64-بت)
+          1. حمّل ملف **\`Luvia-Setup-0.1.0-x64.exe\`** من الأسفل (حجمه **3.37 ميجابايت** فقط).
+          2. شغّل المثبّت واتبع الخطوات (لا يحتاج صلاحيات مسؤول ويضيف اختصار سطح المكتب وقائمة ابدأ).
+          3. افتح **Luvia** واضغط **"ربط المتصفح تلقائياً"** لالتقاط تحميلات Chrome و Edge مباشرة.
+
+          تطوير شركة **[Olovix](https://olovix.com)** · رخصة مفتوحة المصدر **MIT**
+
+          </div>
+          EOF
+
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release edit "${TAG}" --title "Luvia ${TAG} — Windows Release" --notes-file release_notes.md
+            gh release upload "${TAG}" release-windows/Luvia-Setup-*.exe release-windows/SHA256SUMS.txt --clobber
+          else
+            gh release create "${TAG}" \
+              release-windows/Luvia-Setup-*.exe \
+              release-windows/SHA256SUMS.txt \
+              --title "Luvia ${TAG} — Windows Release" \
+              --notes-file release_notes.md \
+              --latest
+          fi
