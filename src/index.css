@@ -1,0 +1,359 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Baloo Bhaijaan 2", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    user-select: none;
+  }
+
+  body {
+    background-color: #f4f1fc;
+    color: #1c1433;
+  }
+
+  .dark body {
+    background-color: #090612;
+    color: #f3eeff;
+  }
+
+  input,
+  textarea {
+    user-select: text;
+  }
+}
+
+/* =========================================================
+   Apple Liquid Glass Ambient Canvas & Living Refractive Orbs
+   ========================================================= */
+.luvia-bg {
+  position: relative;
+  background: linear-gradient(145deg, #f7f4ff 0%, #ede7fc 48%, #f5effe 100%);
+}
+
+.dark .luvia-bg {
+  background: linear-gradient(145deg, #0b0717 0%, #120b24 52%, #0a0714 100%);
+}
+
+@keyframes orb-drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(42px, 28px, 0) scale(1.1); }
+}
+
+@keyframes orb-drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-38px, -26px, 0) scale(1.08); }
+}
+
+@keyframes orb-drift-c {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(24px, -34px, 0) scale(1.12); }
+}
+
+.liquid-orb-1 {
+  animation: orb-drift-a 18s ease-in-out infinite;
+}
+
+.liquid-orb-2 {
+  animation: orb-drift-b 22s ease-in-out infinite;
+}
+
+.liquid-orb-3 {
+  animation: orb-drift-c 26s ease-in-out infinite;
+}
+
+/* =========================================================
+   Apple Liquid Glass Materials (Specular Rim + Refraction)
+   ========================================================= */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(248, 244, 255, 0.62) 100%
+  );
+  backdrop-filter: blur(28px) saturate(195%);
+  -webkit-backdrop-filter: blur(28px) saturate(195%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(124, 58, 237, 0.08),
+    0 20px 50px rgba(76, 29, 149, 0.14);
+}
+
+.dark .glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(30, 22, 56, 0.72) 0%,
+    rgba(16, 11, 32, 0.66) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(139, 92, 246, 0.12),
+    0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.liquid-chrome {
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  box-shadow: inset 0 -1px 0 rgba(124, 58, 237, 0.08);
+}
+
+.dark .liquid-chrome {
+  background: rgba(18, 12, 34, 0.58);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(252, 249, 255, 0.58) 100%
+  );
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 4px 20px rgba(76, 29, 149, 0.06);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    background 220ms ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-1.5px);
+  border-color: rgba(139, 92, 246, 0.38);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(250, 245, 255, 0.74) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 12px 30px rgba(109, 40, 217, 0.12);
+}
+
+.dark .glass-card {
+  background: linear-gradient(
+    135deg,
+    rgba(34, 24, 62, 0.54) 0%,
+    rgba(20, 14, 40, 0.48) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 6px 24px rgba(0, 0, 0, 0.32);
+}
+
+.dark .glass-card:hover {
+  transform: translateY(-1.5px);
+  border-color: rgba(167, 139, 250, 0.38);
+  background: linear-gradient(
+    135deg,
+    rgba(43, 30, 78, 0.66) 0%,
+    rgba(26, 18, 52, 0.58) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 14px 36px rgba(91, 33, 182, 0.24);
+}
+
+.liquid-pill {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 2px 8px rgba(76, 29, 149, 0.06);
+}
+
+.dark .liquid-pill {
+  background: rgba(36, 26, 68, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 2px 10px rgba(0, 0, 0, 0.28);
+}
+
+.liquid-cta {
+  background: linear-gradient(135deg, #7c3aed 0%, #9333ea 52%, #a855f7 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 6px 20px rgba(124, 58, 237, 0.38);
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+
+.liquid-cta:hover {
+  filter: brightness(1.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 8px 26px rgba(139, 92, 246, 0.48);
+}
+
+.apple-press {
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.apple-press:active {
+  transform: scale(0.95);
+}
+
+/* =========================================================
+   Apple Liquid Progress Bar + Shimmer Wave
+   ========================================================= */
+.liquid-progress-track {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: rgba(124, 58, 237, 0.12);
+  box-shadow:
+    inset 0 1.5px 3px rgba(76, 29, 149, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.dark .liquid-progress-track {
+  background: rgba(12, 8, 24, 0.8);
+  box-shadow:
+    inset 0 1.5px 3px rgba(0, 0, 0, 0.65),
+    0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.liquid-progress-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 0 12px rgba(139, 92, 246, 0.45);
+}
+
+@keyframes liquid-shimmer {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(220%); }
+}
+
+.liquid-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.48) 50%,
+    transparent 100%
+  );
+  animation: liquid-shimmer 1.65s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* =========================================================
+   Authentic Apple 12-Blade Activity Indicator
+   ========================================================= */
+@keyframes apple-blade-fade {
+  0% { opacity: 1; }
+  100% { opacity: 0.16; }
+}
+
+.apple-spinner-blade {
+  animation: apple-blade-fade 0.96s linear infinite;
+}
+
+/* =========================================================
+   Apple Spring Entrances
+   ========================================================= */
+@keyframes spring-modal-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes backdrop-fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes card-glide-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toast-spring-in {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-spring-modal {
+  animation: spring-modal-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-backdrop {
+  animation: backdrop-fade-in 200ms ease-out both;
+}
+
+.animate-card-enter {
+  animation: card-glide-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-toast {
+  animation: toast-spring-in 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Sleek violet-tinted scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 58, 237, 0.44);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(167, 139, 250, 0.22);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 139, 250, 0.44);
+}

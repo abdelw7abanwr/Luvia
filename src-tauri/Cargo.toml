@@ -1,0 +1,64 @@
+[package]
+name = "luvia"
+version = "0.1.0"
+description = "Luvia by Olovix — Ultra-lightweight, high-performance Internet Download Manager for Windows"
+authors = ["Olovix <https://olovix.com>"]
+homepage = "https://olovix.com"
+edition = "2024"
+
+[lib]
+# Keep ["rlib"] only on Windows desktop to stay under the PE/COFF 65,535 exported symbol limit.
+name = "luvia_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# Tauri v2 core & official plugins
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-notification = "2"
+
+# Async runtime & structured cancellation (instant Pause/Cancel)
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "fs", "io-util"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+futures-util = "0.3"
+
+# HTTP client using Windows native Schannel TLS (zero OpenSSL / minimal RAM & binary size)
+reqwest = { version = "0.12", default-features = false, features = [
+  "native-tls",
+  "stream",
+  "gzip",
+  "brotli",
+  "deflate",
+  "cookies",
+  "json",
+] }
+
+# SQLite persistence (statically bundled for clean Windows GNU/LLVM-MinGW compilation)
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+# Local browser-extension bridge server (Phase 5)
+axum = { version = "0.8", features = ["ws", "json"] }
+tower-http = { version = "0.6", features = ["cors"] }
+
+# Serialization, error handling, utilities & logging
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+url = "2"
+dirs = "6"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luvia Bridge</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        width: 320px;
+        margin: 0;
+        padding: 16px;
+        font-family: "Baloo Bhaijaan 2", system-ui, -apple-system, sans-serif;
+        background: #0b0816;
+        color: #f1edff;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+      .brand {
+        font-size: 16px;
+        font-weight: 800;
+        color: #a78bfa;
+      }
+      .badge {
+        font-size: 11px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-weight: 600;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        background: rgba(15, 23, 42, 0.9);
+        color: #94a3b8;
+      }
+      .badge.ok {
+        color: #34d399;
+        border-color: rgba(52, 211, 153, 0.35);
+        background: rgba(16, 185, 129, 0.12);
+      }
+      .badge.err {
+        color: #fb7185;
+        border-color: rgba(251, 113, 133, 0.35);
+        background: rgba(244, 63, 94, 0.12);
+      }
+      .field {
+        margin-bottom: 12px;
+      }
+      label {
+        display: block;
+        font-size: 11px;
+        color: #94a3b8;
+        margin-bottom: 5px;
+      }
+      input[type="text"],
+      input[type="number"] {
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        background: rgba(15, 23, 42, 0.85);
+        color: #f1f5f9;
+        font-size: 12px;
+        outline: none;
+      }
+      input:focus {
+        border-color: rgba(167, 139, 250, 0.7);
+      }
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: rgba(15, 23, 42, 0.7);
+        border: 1px solid rgba(148, 163, 184, 0.12);
+        margin-bottom: 12px;
+        font-size: 12px;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+      }
+      button {
+        flex: 1;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, #7c3aed, #9333ea);
+        color: #ffffff;
+        border-color: transparent;
+      }
+      .btn-secondary {
+        background: rgba(30, 41, 59, 0.9);
+        color: #e2e8f0;
+      }
+      .hint {
+        margin-top: 10px;
+        font-size: 11px;
+        color: #64748b;
+        line-height: 1.45;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="brand">Luvia Bridge</div>
+      <div id="statusBadge" class="badge">Checking...</div>
+    </div>
+
+    <div class="toggle-row">
+      <span>Intercept browser downloads</span>
+      <input id="enabledInput" type="checkbox" checked />
+    </div>
+
+    <div class="field">
+      <label for="portInput">Local Bridge Port</label>
+      <input id="portInput" type="number" value="17890" min="1024" max="65535" />
+    </div>
+
+    <div class="field">
+      <label for="tokenInput">Auth Token (from Luvia Settings)</label>
+      <input id="tokenInput" type="text" placeholder="Paste X-Luvia-Token here" />
+    </div>
+
+    <div class="actions">
+      <button id="testBtn" type="button" class="btn-secondary">Test</button>
+      <button id="saveBtn" type="button" class="btn-primary">Save</button>
+    </div>
+
+    <p class="hint">
+      Open Luvia → Settings → Browser Extension Bridge to copy your local auth token.
+    </p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
